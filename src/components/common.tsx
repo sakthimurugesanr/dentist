@@ -2,6 +2,26 @@ import Link from "next/link";
 import { Tooth } from "./ui/tooth";
 import { Button } from "./ui/button";
 import { faqs, pricing } from "@/data/content";
+export function SectionTitle({
+  eyebrow,
+  title,
+  text,
+}: {
+  eyebrow: string;
+  title: string;
+  text?: string;
+}) {
+  return (
+    <div className="section-title">
+      <span className="eyebrow">
+        <span />
+        {eyebrow}
+      </span>
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </div>
+  );
+}
 export function PageHero({
   eyebrow,
   title,
