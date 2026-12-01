@@ -2144,6 +2144,12 @@ h4 {
     color: var(--on-brand);
   }
 
+  .mobile-booking-bar a:first-child {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--on-brand);
+  }
+
   .mobile-booking-bar :is(a, button):focus-visible {
     outline-offset: 2px;
   }
