@@ -11,13 +11,12 @@ export default function Page() {
     <>
       <PageHero
         eyebrow="Our dental team"
-        title="People who put your smile first."
-        text="Meet the roles in a multidisciplinary dental team. Actual clinicians, qualifications, experience, and registrations will be published after verification."
+        title="Dental team and clinician roles"
+        text="Explore the types of care each role provides. Contact the clinic to confirm which clinicians are available for your visit."
       />
       <section className="section container">
         <p className="notice">
-          Demonstration directory. Stock portraits illustrate sample roles and
-          are not representations of real RM Dental Care professionals.
+          The profiles describe sample roles. Portraits are illustrative.
         </p>
         <Explorer kind="dentists" {...getExplorer("dentists")} />
       </section>

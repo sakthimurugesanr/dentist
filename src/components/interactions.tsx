@@ -1,7 +1,10 @@
 "use client";
 import { useMemo, useState } from "react";
-import Image from "next/image";
+import { ClinicImage } from "@/components/clinic-image";
 import Link from "next/link";
+import TextField from "@mui/material/TextField";
+import Pagination from "@mui/material/Pagination";
+import MenuItem from "@mui/material/MenuItem";
 import type { ExplorerKind, ExplorerItem } from "@/data/explorer";
 export function Explorer({
   kind,
@@ -34,44 +37,47 @@ export function Explorer({
   return (
     <>
       <div className="explorer-controls">
-        <div className="filters" role="group" aria-label="Categories">
-          {categories.map((c) => (
-            <button
-              aria-pressed={c === category}
-              className={c === category ? "selected" : ""}
-              onClick={() => {
-                setCategory(c);
-                setPage(1);
-              }}
-              key={c}
-            >
-              {c}
-            </button>
+        <TextField
+          select
+          id={`${kind}-category`}
+          label="Category"
+          value={category}
+          onChange={(event) => {
+            setCategory(event.target.value);
+            setPage(1);
+          }}
+        >
+          {categories.map((option) => (
+            <MenuItem key={option} value={option}>
+              {option}
+            </MenuItem>
           ))}
-        </div>
-        <label>
-          <span className="sr-only">Search {kind}</span>
-          <input
-            type="search"
-            placeholder={`Search ${kind}…`}
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setPage(1);
-            }}
-          />
-        </label>
+        </TextField>
+        <TextField
+          id={`${kind}-search`}
+          label={`Search ${kind}`}
+          type="search"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setPage(1);
+          }}
+        />
       </div>
       <div className="treatment-grid">
         {result.slice((page - 1) * 6, page * 6).map((t) => (
           <Link key={t.slug} className="treatment-card" href={t.href}>
             {t.image && (
               <div className="listing-image">
-                <Image
+                <ClinicImage
                   src={t.image}
                   fill
                   sizes="(max-width:700px) 100vw,33vw"
-                  alt="Illustrative stock photography; not actual clinic staff"
+                  alt={
+                    kind === "treatments"
+                      ? ""
+                      : "Illustrative stock photography; not actual clinic staff"
+                  }
                 />
               </div>
             )}
@@ -102,20 +108,16 @@ export function Explorer({
         </p>
       )}
       {result.length > 6 && (
-        <div className="pagination">
-          <button disabled={page === 1} onClick={() => setPage(page - 1)}>
-            Previous
-          </button>
-          <span>
-            Page {page} of {Math.ceil(result.length / 6)}
-          </span>
-          <button
-            disabled={page * 6 >= result.length}
-            onClick={() => setPage(page + 1)}
-          >
-            Next
-          </button>
-        </div>
+        <Pagination
+          className="clinic-pagination"
+          aria-label={`${kind} pages`}
+          count={Math.ceil(result.length / 6)}
+          page={page}
+          onChange={(_, nextPage) => setPage(nextPage)}
+          color="primary"
+          shape="rounded"
+          siblingCount={0}
+        />
       )}
     </>
   );

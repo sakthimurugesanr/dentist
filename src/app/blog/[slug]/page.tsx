@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ClinicImage } from "@/components/clinic-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articles, photo } from "@/data/content";
@@ -31,13 +31,14 @@ export default async function Page({
     <>
       <PageHero
         eyebrow={a.category}
+        parent={{ label: "Dental journal", href: "/blog" }}
         title={a.title}
         text={`${a.topic} · 4 minute read · Educational draft`}
       />
       <section className="section container">
         <article className="prose">
           <div className="wide-image">
-            <Image
+            <ClinicImage
               fill
               sizes="(max-width:800px) 100vw,780px"
               src={photo(a.image)}

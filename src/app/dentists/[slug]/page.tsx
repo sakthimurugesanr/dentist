@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ClinicImage } from "@/components/clinic-image";
 import { notFound } from "next/navigation";
 import { dentists, photo } from "@/data/content";
 import { PageHero } from "@/components/common";
@@ -27,11 +27,16 @@ export default async function Page({
   if (!d) notFound();
   return (
     <>
-      <PageHero eyebrow="Our dental team" title={d.name} text={d.bio} />
+      <PageHero
+        eyebrow="Our dental team"
+        parent={{ label: "Dental team", href: "/dentists" }}
+        title={d.name}
+        text={d.bio}
+      />
       <section className="section container profile-grid">
         <div>
           <div className="profile-image">
-            <Image
+            <ClinicImage
               src={photo(d.image, 800)}
               fill
               sizes="(max-width:700px) 100vw,340px"

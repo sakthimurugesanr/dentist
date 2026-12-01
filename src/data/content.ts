@@ -109,13 +109,6 @@ export const treatments: Treatment[] = [
     "08",
   ],
   [
-    "general-dentistry",
-    "General dental consultation",
-    "General dentistry",
-    "Discuss your oral health and treatment options with a dentist.",
-    "09",
-  ],
-  [
     "dental-implants",
     "Dental implants",
     "Implantology",
@@ -128,13 +121,6 @@ export const treatments: Treatment[] = [
     "Pediatric dentistry",
     "Contact the clinic to confirm visiting specialist availability for children’s dental care.",
     "11",
-  ],
-  [
-    "wisdom-tooth-removal",
-    "Wisdom tooth removal",
-    "Oral surgery",
-    "Contact the clinic to confirm visiting specialist availability for wisdom tooth removal.",
-    "12",
   ],
 ].map(([slug, title, category, description, icon]) => ({
   slug,
@@ -154,14 +140,9 @@ export const treatments: Treatment[] = [
 }));
 export const proposedTreatments = [
   ["tooth-sensitivity", "Tooth sensitivity treatment", "General dentistry"],
-  ["dental-checkup", "Dental checkup", "Preventive dentistry"],
-  ["fluoride-treatment", "Fluoride treatment", "Preventive dentistry"],
-  ["cavity-treatment", "Cavity treatment", "Restorative dentistry"],
   ["teeth-whitening", "Teeth whitening", "Cosmetic dentistry"],
-  ["smile-makeover", "Smile makeover", "Cosmetic dentistry"],
   ["dental-veneers", "Dental veneers", "Cosmetic dentistry"],
   ["metal-braces", "Metal braces", "Orthodontics"],
-  ["ceramic-braces", "Ceramic braces", "Orthodontics"],
   ["complete-dentures", "Complete dentures", "Prosthodontics"],
   ["partial-dentures", "Partial dentures", "Prosthodontics"],
   ["gum-treatment", "Gum treatment", "Periodontics"],
@@ -173,11 +154,9 @@ export const treatmentCatalogue = [
   ...treatments.map((treatment) => ({
     ...treatment,
     href: `/treatments/${treatment.slug}`,
-    requiresConfirmation: [
-      "dental-implants",
-      "pediatric-dentistry",
-      "wisdom-tooth-removal",
-    ].includes(treatment.slug),
+    requiresConfirmation: ["dental-implants", "pediatric-dentistry"].includes(
+      treatment.slug,
+    ),
   })),
   ...proposedTreatments.map((treatment) => ({
     ...treatment,

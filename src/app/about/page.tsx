@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ClinicImage } from "@/components/clinic-image";
 import { PageHero, CTA } from "@/components/common";
 import { ClinicVisit } from "@/components/clinic-visit";
 import { clinicPhotos } from "@/data/content";
@@ -18,7 +18,7 @@ export default function Page() {
       />
       <section className="section container about-grid">
         <div className="about-image">
-          <Image
+          <ClinicImage
             src={clinicPhotos.room.src}
             alt={clinicPhotos.room.alt}
             fill

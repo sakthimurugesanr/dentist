@@ -1,6 +1,9 @@
 "use client";
 import { useRef, useState } from "react";
 import Link from "next/link";
+import TextField from "@mui/material/TextField";
+import Checkbox from "@mui/material/Checkbox";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactSchema, type ContactInput } from "@/lib/validations";
@@ -18,6 +21,8 @@ export function ContactForm() {
     resolver: zodResolver(contactSchema),
     defaultValues: { requestId: "", website: "", consent: false },
   });
+  const { ref: messageRef, ...messageField } = register("message");
+
   async function submit(data: ContactInput) {
     setStatus("");
     try {
@@ -57,51 +62,68 @@ export function ContactForm() {
             {...register("website")}
           />
           <div className="form-grid">
-            {[
-              ["name", "Full name", "text"],
-              ["email", "Email address", "email"],
-              ["phone", "Mobile number", "tel"],
-              ["subject", "Subject", "text"],
-            ].map(([name, label, type]) => (
-              <div className="field" key={name}>
-                <label htmlFor={`contact-${name}`}>{label}</label>
-                <input
+            {(
+              [
+                ["name", "Full name", "text"],
+                ["email", "Email address", "email"],
+                ["phone", "Mobile number", "tel"],
+                ["subject", "Subject", "text"],
+              ] as const
+            ).map(([name, label, type]) => {
+              const { ref, ...registration } = register(name);
+              return (
+                <TextField
                   id={`contact-${name}`}
+                  key={name}
                   type={type}
-                  {...register(name as "name")}
+                  label={label}
+                  error={Boolean(errors[name])}
+                  helperText={errors[name]?.message}
+                  inputRef={ref}
+                  {...registration}
                 />
-                {errors[name as "name"] && (
-                  <span role="alert" className="field-error">
-                    {errors[name as "name"]?.message}
-                  </span>
-                )}
-              </div>
-            ))}
-            <div className="field full">
-              <label htmlFor="contact-message">Your message</label>
-              <textarea
+              );
+            })}
+            <div className="full">
+              <TextField
                 id="contact-message"
-                rows={5}
-                maxLength={2000}
+                label="Your message"
+                multiline
+                minRows={5}
                 placeholder="Please do not include sensitive medical information."
-                {...register("message")}
+                slotProps={{ htmlInput: { maxLength: 2000 } }}
+                error={Boolean(errors.message)}
+                helperText={errors.message?.message}
+                inputRef={messageRef}
+                {...messageField}
               />
-              {errors.message && (
-                <span role="alert" className="field-error">
-                  {errors.message.message}
-                </span>
-              )}
             </div>
           </div>
-          <label className="consent">
-            <input type="checkbox" {...register("consent")} />
-            <span>
-              I agree to the use of my details to respond, as described in the{" "}
-              <Link href="/privacy">privacy notice</Link>.
-            </span>
-          </label>
+          <FormControlLabel
+            className="clinic-consent-field"
+            control={
+              <Checkbox
+                slotProps={{
+                  input: {
+                    ...register("consent"),
+                    "aria-describedby": errors.consent
+                      ? "contact-consent-error"
+                      : undefined,
+                  },
+                }}
+              />
+            }
+            label="I agree to the use of my details to respond."
+          />
+          <Link className="text-link" href="/privacy">
+            Read the privacy notice
+          </Link>
           {errors.consent && (
-            <span role="alert" className="field-error">
+            <span
+              id="contact-consent-error"
+              role="alert"
+              className="field-error"
+            >
               {errors.consent.message}
             </span>
           )}

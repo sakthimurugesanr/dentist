@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://127.0.0.1:3016/",
+ "root": null,
+ "kind": "service",
+ "category": "Dental care",
+ "primary": "Book appointment",
+ "rounds": 3,
+ "start": "2026-12-01T07:47:33.294Z",
+ "by": "gate.mjs --start"
+}

@@ -5,6 +5,7 @@ import {
   treatmentCatalogue,
   treatmentCategories,
 } from "@/data/content";
+import { getTreatmentImage } from "@/data/treatment-images";
 
 export type ExplorerKind = "treatments" | "dentists" | "blog";
 
@@ -27,6 +28,7 @@ export function getExplorer(kind: ExplorerKind) {
           label: item.category,
           text: item.description,
           href: item.href,
+          image: getTreatmentImage(item.slug),
           requiresConfirmation: item.requiresConfirmation,
         }))
       : kind === "dentists"
@@ -52,7 +54,9 @@ export function getExplorer(kind: ExplorerKind) {
     categories: [
       "All",
       ...(kind === "treatments"
-        ? treatmentCategories
+        ? treatmentCategories.filter((category) =>
+            items.some((item) => item.label === category),
+          )
         : new Set(items.map((item) => item.label))),
     ],
   };

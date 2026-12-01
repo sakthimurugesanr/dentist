@@ -9,8 +9,8 @@ export function ClinicVisit() {
       <address>{site.address}</address>
       <p>{site.hours}</p>
       <p>
-        Women-owned clinic with onsite services and a restroom. Google Pay
-        accepted.
+        The women-owned clinic has a treatment room and a restroom. You can pay
+        with Google Pay.
       </p>
       <div className="hero-actions">
         <a className="button" href={site.directions}>
@@ -21,6 +21,19 @@ export function ClinicVisit() {
         </a>
       </div>
     </div>
+  );
+}
+
+export function ClinicMap() {
+  return (
+    <iframe
+      className="home-clinic-map"
+      title="Map showing RM Dental Care in Anupparpalayam Pudur, Tiruppur"
+      src={`https://www.google.com/maps?q=${encodeURIComponent(`${site.name}, ${site.address}`)}&output=embed`}
+      loading="lazy"
+      referrerPolicy="strict-origin-when-cross-origin"
+      allowFullScreen
+    />
   );
 }
 

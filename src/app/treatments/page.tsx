@@ -10,6 +10,7 @@ export default function Page() {
   return (
     <>
       <PageHero
+        compact
         eyebrow="Our treatments"
         title="Dental services by specialty"
         text="Choose a category to explore care options. Contact the clinic about services marked “Confirm availability.”"
@@ -17,8 +18,8 @@ export default function Page() {
       <section className="section container">
         <Explorer kind="treatments" {...getExplorer("treatments")} />
         <p className="notice">
-          For visiting specialists, wisdom tooth removal, or treatment pricing,
-          call or WhatsApp the clinic to confirm.
+          For visiting specialists or treatment pricing, call or WhatsApp the
+          clinic to confirm.
         </p>
       </section>
       <CTA />

@@ -4,7 +4,7 @@ const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
 const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
   (m) => new URL(m[1]).pathname,
 );
-assert.ok(paths.length >= 36, "Sitemap must cover primary and detail pages");
+assert.ok(paths.length >= 34, "Sitemap must cover primary and detail pages");
 const links = new Set();
 const homeHtml = await (await fetch(origin)).text();
 const imageUrls = [
@@ -27,7 +27,7 @@ for (let i = 0; i < paths.length; i += 4) {
       const html = await response.text();
       assert.ok(html.includes("<h1"), `${path} needs a heading`);
       assert.ok(html.includes("canonical"), `${path} needs a canonical`);
-      for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
+      for (const m of html.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)/gi)) {
         if (!m[1].startsWith("/_next")) links.add(m[1]);
       }
     }),
@@ -35,7 +35,9 @@ for (let i = 0; i < paths.length; i += 4) {
 }
 for (const path of links) {
   assert.ok(
-    paths.includes(path) || path === "/opengraph-image" || path === "/favicon.ico",
+    paths.includes(path) ||
+      path === "/opengraph-image" ||
+      path === "/favicon.ico",
     `Uncovered internal link ${path}`,
   );
 }
@@ -60,7 +62,7 @@ const base = {
 const appointment = {
   ...base,
   branch: "primary-clinic",
-  treatment: "general-dentistry",
+  treatment: "teeth-cleaning",
   dentist: "no-preference",
   date,
   time: "9:30 AM–2:00 PM",

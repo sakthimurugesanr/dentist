@@ -26,7 +26,11 @@ export default async function Page({
   if (!l) notFound();
   return (
     <>
-      <PageHero eyebrow="CLINIC LOCATION" title={l.name} />
+      <PageHero
+        eyebrow="CLINIC LOCATION"
+        parent={{ label: "Locations", href: "/locations" }}
+        title={l.name}
+      />
       <section className="section container">
         <ClinicVisit />
         <ClinicBooking />

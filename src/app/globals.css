@@ -1,21 +1,26 @@
 @import "tailwindcss/preflight.css" layer(base);
 :root {
-  --bg: #f7fbfe;
-  --soft: #eaf5ff;
-  --green-accent: #dceccf;
-  --card: #fff;
-  --brand: #185a82;
-  --brand-dark: #124362;
-  --ink: #193749;
-  --text: #415969;
-  --border: #cfe1ef;
-  --tint: #dbeefe;
-  --error: #b83535;
-  --on-brand: #fff;
-  --star: #925112;
-  --hero: #d8effc;
-  --font-body: "Montserrat", Arial, sans-serif;
-  --font-display: "Fredoka", Arial, sans-serif;
+  --bg: #f7fbfa;
+  --soft: #e5f3eb;
+  --blue-soft: #e6f1fa;
+  --blue: #19547b;
+  --blue-dark: #143951;
+  --green-accent: #c9e3d4;
+  --card: #fffefa;
+  --brand: #07584e;
+  --brand-dark: #063d39;
+  --ink: #142f43;
+  --text: #435752;
+  --border: #cbdce3;
+  --tint: #d7ebe0;
+  --error: #a12d32;
+  --on-brand: #fffefa;
+  --star: #8a5711;
+  --hero: var(--blue-soft);
+  --font-body: var(--font-figtree), Arial, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --gutter: clamp(16px, 5vw, 80px);
+  --radius: 12px;
   color-scheme: light;
 }
 * {
@@ -23,7 +28,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 110px;
+  scroll-padding-top: calc(clamp(64px, 7vw, 80px) + 20px);
 }
 body {
   margin: 0;
@@ -672,8 +677,7 @@ footer {
   background: var(--soft);
   border-top: 1px solid var(--border);
   padding-top: 62px;
-}
-.footer-grid {
+}.footer-grid {
   display: grid;
   grid-template-columns: 1.4fr 0.8fr 1fr 1.1fr;
   gap: 60px;
@@ -774,7 +778,9 @@ footer {
   color: var(--on-brand);
   border-color: var(--brand);
 }
-:where(input, select, textarea):not(:where(.booking-drawer *)) {
+:where(input, select, textarea):not(
+  :where(.booking-drawer *, .MuiInputBase-root *, .MuiCheckbox-root *)
+) {
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--ink);
@@ -797,6 +803,17 @@ textarea::placeholder {
 }
 .listing-image img {
   object-position: top;
+}
+.treatment-detail-image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+}
+.treatment-detail-image img {
+  object-fit: contain;
 }
 .pagination {
   display: flex;
@@ -895,7 +912,6 @@ textarea::placeholder {
 }
 .prose a:not(.button) {
   color: var(--brand);
-  text-decoration: underline;
 }
 .detail-layout {
   display: grid;
@@ -1024,9 +1040,6 @@ textarea::placeholder {
   margin-top: 4px;
   flex-shrink: 0;
   accent-color: var(--brand);
-}
-.consent a {
-  text-decoration: underline;
 }
 .form-buttons {
   margin-top: 30px;
@@ -1380,7 +1393,7 @@ textarea::placeholder {
     font-size: 39px;
   }
   .treatment-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 14px;
   }
   .treatment-card {
@@ -1684,58 +1697,40 @@ h4 {
 }
 
 .clinic-hero {
-  margin-top: clamp(10px, 1.5vw, 22px);
-  background: #d8effc;
-  animation: clinic-hero-colors 24s ease-in-out infinite;
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: clamp(570px, calc(100svh - 126px), 880px);
+  margin: 0 auto 32px;
+  padding: 0;
+  background: var(--soft);
+  border-radius: 20px;
+  overflow: hidden;
 }
 
-@keyframes clinic-hero-colors {
-  0%,
-  100% {
-    background-color: #d8effc;
-  }
-  50% {
-    background-color: #eaf5ff;
-  }
+.clinic-hero .hero-grid {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  padding: clamp(28px, 4vw, 64px);
 }
 
-.clinic-hero-slide {
-  opacity: 0;
+.clinic-hero[data-enter] .hero-copy {
+  animation: clinic-hero-enter 560ms ease-out both;
 }
 
-.clinic-hero-slide[data-ready="true"] {
-  animation: clinic-banner-crossfade 16s ease-in-out infinite;
-}
-
-@keyframes clinic-banner-crossfade {
-  0%,
-  40%,
-  100% {
+@keyframes clinic-hero-enter {
+  from {
     opacity: 0;
+    transform: translateY(12px);
   }
-  50%,
-  90% {
-    opacity: 1;
-  }
-}
-
-.clinic-hero:has([data-hero-paused="true"]),
-.clinic-hero:has([data-hero-paused="true"]) .clinic-hero-slide {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clinic-hero,
-  .clinic-hero-slide {
+  .clinic-hero[data-enter] .hero-copy {
     animation: none;
   }
-}
-
-.clinic-hero .hero-grid,
-.clinic-welcome .hero-grid {
-  grid-template-columns: minmax(0, 510px);
-  min-height: clamp(340px, 32vw, 480px);
-  padding-block: clamp(30px, 4vw, 48px);
 }
 
 .clinic-welcome {
@@ -1743,45 +1738,43 @@ h4 {
   overflow: hidden;
   margin: 12px clamp(6px, 2vw, 30px);
   border-radius: clamp(14px, 3vw, 32px);
-  background: linear-gradient(
-    135deg,
-    var(--soft) 55%,
-    color-mix(in srgb, var(--soft) 55%, var(--green-accent))
-  );
+  background: var(--soft);
 }
 
 .clinic-welcome .hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 55px);
   min-height: clamp(305px, 29vw, 430px);
+  padding-block: clamp(24px, 4vw, 48px);
 }
 
 .clinic-welcome .hero-copy > p {
   font-size: 0.95rem;
 }
 
-.clinic-hero-media {
-  --hero-photo-mask: linear-gradient(
-    to right,
-    transparent 0%,
-    rgb(0 0 0 / 10%) min(590px, 78%),
-    #000 100%
-  );
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  -webkit-mask-image: var(--hero-photo-mask);
-  mask-image: var(--hero-photo-mask);
+.clinic-welcome-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: clamp(20px, 4vw, 44px);
 }
 
-.clinic-hero .clinic-hero-media {
-  --hero-photo-mask: linear-gradient(
-    to right,
-    rgb(0 0 0 / 4%) 0%,
-    rgb(0 0 0 / 15%) min(520px, 71%),
-    #000 min(820px, 95%)
-  );
+.clinic-welcome-photo img {
+  object-fit: cover;
+}
+
+.clinic-hero-media {
+  position: relative;
+  grid-area: 1 / 2;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .clinic-hero-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center;
 }
@@ -1792,8 +1785,8 @@ h4 {
 }
 
 .clinic-hero h1 {
-  font-size: clamp(2.75rem, 6vw, 5.5rem);
-  font-weight: 500;
+  font-size: clamp(2.625rem, 5vw, 5rem);
+  font-weight: 400;
   letter-spacing: -0.035em;
 }
 
@@ -1801,21 +1794,11 @@ h4 {
   font-size: clamp(1rem, 1.4vw, 1.125rem);
 }
 
-.clinic-rating,
 .review-stars {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 7px;
-}
-
-.clinic-rating {
-  width: fit-content;
-  margin-top: 24px;
-}
-
-.clinic-rating svg,
-.review-stars {
   color: var(--star);
 }
 
@@ -1885,50 +1868,38 @@ h4 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .clinic-hero .hero-grid,
   .clinic-welcome .hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-    padding-bottom: 28px;
+  }
+
+  .clinic-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(220px, 1fr);
+    min-height: calc(100svh - 156px);
+    margin-top: 12px;
+  }
+
+  .clinic-hero-media {
+    grid-area: 2 / 1;
   }
 
   .clinic-hero .hero-grid {
-    padding-top: calc(clamp(200px, 63vw, 455px) + 12px);
-    padding-bottom: 20px;
+    padding: 24px;
   }
 
-  .clinic-hero .clinic-rating {
-    margin-top: 16px;
+  .clinic-visit .hero-actions,
+  .clinic-booking {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
 
-  .clinic-hero .clinic-hero-media {
-    --hero-photo-mask: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 calc(clamp(128px, 42vw, 300px) + 8px),
-      rgb(0 0 0 / 12%) calc(clamp(193px, 61vw, 440px) + 8px),
-      transparent clamp(230px, 67vw, 505px)
-    );
-  }
-
-  .clinic-hero .clinic-hero-background {
-    object-fit: contain;
-    object-position: center top;
-  }
-
-  .clinic-welcome .hero-grid {
-    padding-top: 22px;
-    padding-bottom: 0;
-  }
-
-  .clinic-welcome .clinic-hero-media {
-    --hero-photo-mask: linear-gradient(to bottom, transparent, #000 35%);
-    position: relative;
-    aspect-ratio: 1728 / 1301;
-  }
-
-  .clinic-welcome .clinic-hero-background {
-    object-fit: contain;
+  .clinic-visit .hero-actions .button,
+  .clinic-visit .hero-actions .plain-link,
+  .clinic-booking .button {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
   }
 }
 
@@ -1963,21 +1934,17 @@ h4 {
   border-radius: 8px;
 }
 
-.clinic-quick-info a:hover,
-.home-treatment summary:hover {
+.clinic-quick-info a:hover {
   background: var(--soft);
 }
 
-.clinic-quick-info svg,
-.treatment-disclosure {
+.clinic-quick-info svg {
   flex: 0 0 auto;
   color: var(--brand);
 }
 
 .clinic-quick-info strong,
-.clinic-quick-info small,
-.home-treatment-category,
-.home-treatment-title {
+.clinic-quick-info small {
   display: block;
 }
 
@@ -1985,67 +1952,11 @@ h4 {
   color: var(--text);
 }
 
-.home-treatment-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 16px;
-}
-
-.home-treatment,
 .home-review {
   min-width: 0;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--card);
-}
-
-.home-treatment summary {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  list-style: none;
-  border-radius: inherit;
-  padding: 12px 14px;
-  min-height: 62px;
-}
-
-.home-treatment summary::-webkit-details-marker {
-  display: none;
-}
-
-.home-treatment[open] summary {
-  border-radius: 12px 12px 0 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.home-treatment summary .tooth-icon {
-  width: 39px;
-  height: 39px;
-}
-
-.home-treatment-category {
-  color: var(--brand);
-  font-size: 0.75rem;
-}
-
-.home-treatment-title {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  line-height: 1.25;
-}
-
-.home-treatment-content {
-  padding: 16px;
-}
-
-.home-treatment-content ul {
-  list-style: disc;
-  padding-inline-start: 20px;
-  margin-bottom: 16px;
-  color: var(--text);
 }
 
 .home-review {
@@ -2124,65 +2035,10 @@ h4 {
   max-height: 530px;
 }
 
-@media (max-width: 1050px) {
-  .home-treatment-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 760px) {
   .clinic-quick-info > .container {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-@media (max-width: 540px) {
-  .home-treatment-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.home-quote {
-  padding-bottom: clamp(24px, 4vw, 48px);
-}
-
-.home-quote-panel {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--hero);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-}
-
-.home-quote-copy {
-  position: relative;
-  max-width: min(54%, 590px);
-  padding: clamp(22px, 5vw, 64px);
-}
-
-.home-quote-media {
-  position: absolute;
-  inset: 0 0 0 39%;
-  --quote-photo-mask: linear-gradient(to right, transparent, #000 40%);
-  -webkit-mask-image: var(--quote-photo-mask);
-  mask-image: var(--quote-photo-mask);
-}
-
-.home-quote-media img {
-  object-fit: cover;
-  object-position: 62% center;
-}
-
-.home-quote-copy > svg {
-  color: var(--brand);
-}
-
-.home-quote-panel blockquote {
-  margin: 12px 0;
-  max-width: 30ch;
-  font-size: clamp(1.65rem, 4vw, 3rem);
-  line-height: 1.25;
 }
 
 .home-visit-steps {
@@ -2287,7 +2143,6 @@ h4 {
   }
 }
 
-.clinic-hero,
 #reviews,
 .home-final-cta,
 main > .soft-section {
@@ -2295,363 +2150,11 @@ main > .soft-section {
   margin-inline: clamp(6px, 2vw, 30px);
 }
 
-.hero-quotes {
+.home-review-grid {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 4px 10px;
-  margin-bottom: 20px;
-  color: var(--brand);
-}
-
-.hero-quote-stack {
-  display: grid;
-  min-height: clamp(72px, 9vw, 112px);
-  align-items: center;
-}
-
-.hero-quote-stack blockquote {
-  grid-area: 1 / 1;
-  margin: 0;
-  font-size: clamp(1.65rem, 3.05vw, 2.5rem);
-  color: var(--ink);
-  line-height: 1.18;
-  opacity: 1;
-  transition: opacity 420ms ease;
-}
-
-.hero-quote-stack blockquote[aria-hidden="true"] {
-  opacity: 0;
-}
-
-.hero-quotes .hero-quote-controls {
-  grid-column: 2;
-}
-
-.hero-quote-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.hero-quote-controls button[aria-pressed] {
-  display: grid;
-  width: 28px;
-  height: 36px;
-  place-items: center;
-  border-radius: 8px;
-}
-
-.hero-quote-controls button[aria-pressed]::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 1px solid var(--brand);
-}
-
-.hero-quote-controls button[aria-pressed="true"]::before {
-  background: var(--brand);
-}
-
-.motion-toggle {
-  color: var(--brand);
-  font-size: 0.75rem;
-  min-height: 36px;
-  padding: 4px 8px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.review-motion-toggle {
-  margin-bottom: 8px;
-}
-
-.review-marquee {
-  min-width: 0;
-}
-
-.review-marquee-row {
-  overflow: hidden;
-  border-radius: 14px;
-  margin-bottom: 14px;
-}
-
-.review-marquee-track,
-.review-marquee-group {
-  display: flex;
-  width: max-content;
-}
-
-.review-marquee-track {
-  animation: review-scroll 34s linear infinite;
-}
-
-.review-marquee-track[data-reverse="true"] {
-  animation-direction: reverse;
-}
-
-.review-marquee-group {
-  gap: 14px;
-  padding-inline-end: 14px;
-}
-
-.review-marquee .home-review {
-  flex: 0 0 clamp(232px, 33vw, 445px);
-}
-
-.review-marquee-row:hover .review-marquee-track {
-  animation-play-state: paused;
-}
-
-.review-marquee:has(.review-motion-toggle[aria-pressed="true"])
-  .review-marquee-row,
-.review-marquee-row:focus-within {
-  overflow-x: auto;
-}
-
-.review-marquee:has(.review-motion-toggle[aria-pressed="true"])
-  .review-marquee-track,
-.review-marquee-row:focus-within .review-marquee-track {
-  animation: none;
-}
-
-.review-marquee:has(.review-motion-toggle[aria-pressed="true"])
-  [aria-hidden="true"].review-marquee-group,
-.review-marquee-row:focus-within [aria-hidden="true"].review-marquee-group {
-  display: none;
-}
-
-@keyframes review-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .review-marquee-row {
-    overflow-x: auto;
-  }
-
-  .review-marquee-track {
-    animation: none;
-  }
-
-  .review-marquee-group[aria-hidden="true"],
-  .review-motion-toggle {
-    display: none;
-  }
-}
-
-.treatment-disclosure::before {
-  content: "+";
-  font-size: 1.3rem;
-}
-
-.home-treatment[open] .treatment-disclosure::before {
-  content: "−";
-}
-
-.booking-drawer {
-  width: min(100%, 500px);
-  padding: 24px clamp(16px, 5vw, 32px) calc(24px + env(safe-area-inset-bottom));
-  border-radius: 24px 0 0 24px;
-}
-
-.booking-drawer-header {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.booking-drawer-header h2 {
-  margin: 0;
-  font-size: clamp(1.8rem, 4vw, 2.25rem);
-}
-
-.booking-drawer-header .icon-button {
-  flex-shrink: 0;
-}
-
-.booking-drawer-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 15px;
-}
-
-.booking-contact-fields {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-}
-
-.booking-drawer :is(.MuiInputBase-root, .MuiPickersInputBase-root) {
-  background: var(--card);
-  color: var(--ink);
-}
-
-.booking-drawer
-  :is(
-    [data-booking-field="name"],
-    [data-booking-field="phone"],
-    [data-booking-field="email"]
-  )
-  .MuiOutlinedInput-root {
-  min-height: 56px;
-}
-
-/* Keep contact inputs at 16px so mobile browsers do not zoom on focus. */
-.booking-drawer input:is([name="name"], [name="phone"], [name="email"]) {
-  font-size: 1rem;
-}
-
-.booking-drawer
-  input:is([name="name"], [name="phone"], [name="email"]):focus-visible {
-  outline: none;
-}
-
-.booking-drawer .booking-consent {
-  padding: 8px 12px 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--soft);
-}
-
-.booking-drawer .booking-consent .text-link {
-  margin-inline-start: 10px;
-}
-
-.booking-drawer-form > .button {
-  width: 100%;
-}
-
-.booking-drawer-form > p,
-.booking-drawer [role="status"] {
-  margin: 0;
-}
-
-.booking-drawer [role="status"]:not(:empty) {
-  margin-top: 14px;
-}
-
-.drawer-field {
-  min-width: 0;
-}
-
-@media (max-width: 1050px) {
-  .mobile-nav {
-    padding-block: 8px;
-    max-height: calc(100dvh - 100px);
-  }
-
-  .mobile-nav .button {
-    align-self: flex-start;
-    margin-top: 10px;
-  }
-}
-
-@media (max-width: 760px) {
-  .mobile-nav {
-    max-height: calc(100dvh - 176px - env(safe-area-inset-bottom));
-  }
-
-  .booking-drawer {
-    border-radius: 0;
-  }
-}
-
-#treatments,
-#faq > .faq-layout {
-  padding-inline: clamp(12px, 3vw, 28px);
-  border-radius: clamp(14px, 3vw, 28px);
-}
-
-#treatments {
-  background: var(--card);
-  margin-block: 20px;
-}
-
-#faq > .faq-layout {
-  background: var(--card);
-  margin-block: 20px;
-}
-
-.home-treatment-category-group + .home-treatment-category-group {
-  margin-top: 18px;
-}
-
-.home-treatment-category-group > h3 {
-  color: var(--ink);
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
-  margin-bottom: 10px;
-}
-
-.home-section-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 16px;
-  padding-block: 8px;
-}
-
-.home-section-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 42px;
-  padding-inline: 6px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--brand);
-}
-
-.home-section-links a > span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 1px solid var(--brand);
-}
-
-.home-section-links a:is(:hover, :focus-visible) > span {
-  background: var(--brand);
-}
-
-.home-clinic-facts {
-  margin-block: 10px 20px;
-  padding: clamp(14px, 3vw, 28px);
-  background: var(--soft);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-}
-
-.home-clinic-facts dl,
-.home-dental-tip-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.home-clinic-facts dl > div {
-  display: flex;
-  flex-direction: column-reverse;
-  text-align: center;
-}
-
-.home-clinic-facts dt {
-  color: var(--text);
-  font-size: 0.8rem;
-}
-
-.home-clinic-facts dd {
-  color: var(--brand);
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4vw, 2.8rem);
-  font-weight: 600;
-  line-height: 1.2;
-  margin-bottom: 4px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-top: 24px;
 }
 
 .home-clinic-map {
@@ -2663,6 +2166,8 @@ main > .soft-section {
 }
 
 .home-dental-tip-grid {
+  display: grid;
+  gap: 12px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   list-style: none;
   margin-bottom: 16px;
@@ -2683,51 +2188,77 @@ main > .soft-section {
   margin-bottom: 0;
 }
 
-@media (min-width: 761px) {
-  .clinic-welcome .hero-grid {
-    grid-template-columns: minmax(0, min(510px, 50%));
-  }
-
-  .clinic-welcome .clinic-hero-media {
-    left: 44%;
-    --hero-photo-mask: linear-gradient(to right, transparent, #000 40%);
-  }
-}
-
 @media (max-width: 760px) {
-  .home-clinic-facts dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .home-dental-tip-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .home-quote-media {
-    inset: 0 0 auto;
-    aspect-ratio: 3 / 2;
-    --quote-photo-mask: linear-gradient(to bottom, #000 25%, transparent);
-  }
-
-  .home-quote-copy {
-    max-width: none;
-    padding-top: clamp(130px, 48vw, 365px);
   }
 }
 
 .mobile-nav {
-  animation: mobile-nav-enter 180ms ease-out;
+  animation: mobile-nav-enter 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes mobile-nav-enter {
   from {
     opacity: 0;
-    translate: 0 -5px;
+    transform: translateY(-12px);
   }
   to {
     opacity: 1;
-    translate: 0 0;
+    transform: translateY(0);
   }
+}
+
+/* Stagger mobile nav links */
+.mobile-nav > a:nth-child(1) { animation: mobile-link-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
+.mobile-nav > a:nth-child(2) { animation: mobile-link-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both; }
+.mobile-nav > a:nth-child(3) { animation: mobile-link-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) 115ms both; }
+.mobile-nav > a:nth-child(4) { animation: mobile-link-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) 148ms both; }
+.mobile-nav > a:nth-child(5) { animation: mobile-link-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) 178ms both; }
+.mobile-nav > button       { animation: mobile-link-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) 206ms both; }
+
+@keyframes mobile-link-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+/* Animated hamburger icon */
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 22px;
+  height: 22px;
+}
+
+.hamburger-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: center;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease,
+    width 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hamburger-bar.top.open {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-bar.mid.open {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.hamburger-bar.bot.open {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .booking-loading {
@@ -2739,4 +2270,1373 @@ main > .soft-section {
   border: 1px solid var(--border);
   border-radius: 10px;
   color: var(--ink);
+}
+
+/* Clinic layout and shared surfaces */
+main {
+  display: flow-root;
+}
+
+body {
+  font-size: 16px;
+}
+.container {
+  width: min(1280px, calc(100% - 2 * var(--gutter)));
+}
+.section {
+  padding-block: clamp(56px, 8vw, 112px);
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-weight: 500;
+}
+p {
+  text-wrap: pretty;
+}
+.eyebrow {
+  color: var(--brand);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.button {
+  gap: 10px;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  border-radius: 6px;
+}
+.button.small,
+.icon-button {
+  min-height: 44px;
+}
+.button:active {
+  transform: translateY(0);
+}
+.button:disabled {
+  opacity: 0.72;
+  cursor: wait;
+  transform: none;
+}
+.text-link,
+.plain-link {
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 650;
+  min-height: 44px;
+}
+.text-link:hover,
+.plain-link:hover {
+  color: var(--blue-dark);
+}
+.announcement {
+  background: var(--brand-dark);
+  font-size: 0.76rem;
+}
+.announcement > .container {
+  min-height: 36px;
+}
+header {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-color: var(--brand-dark);
+}
+header .brand,
+header .brand-icon,
+header .desktop-nav .active {
+  color: var(--on-brand);
+}
+header .desktop-nav .active::after {
+  background: var(--on-brand);
+}
+header .button {
+  color: var(--brand-dark);
+  background: var(--soft);
+  border-color: var(--soft);
+}
+header .button:hover {
+  color: var(--brand-dark);
+  background: var(--green-accent);
+  border-color: var(--green-accent);
+}
+header .menu-button {
+  color: var(--on-brand);
+  border-color: rgb(255 255 255 / 55%);
+}
+header .menu-button:hover {
+  background: var(--brand-dark);
+}
+header :focus-visible {
+  outline-color: var(--on-brand);
+}
+.nav {
+  height: clamp(64px, 7vw, 80px);
+}
+.brand-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+.brand > span:last-child {
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+}
+.brand small {
+  font-size: 0.6rem;
+  letter-spacing: 0.13em;
+  margin-top: 1px;
+}
+.desktop-nav {
+  gap: clamp(14px, 2.2vw, 34px);
+}
+.desktop-nav .nav-item > a {
+  font-size: 0.9rem;
+  padding-block: 23px;
+}
+.desktop-nav .active::after {
+  bottom: 14px;
+}
+.mobile-nav {
+  background: var(--brand);
+  color: var(--on-brand);
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+  padding: 8px var(--gutter) 24px;
+  border-top: 1px solid rgb(255 255 255 / 15%);
+}
+.mobile-nav > a {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  color: var(--on-brand);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+  gap: 10px;
+  transition: color 150ms ease, padding-left 200ms ease;
+}
+.mobile-nav > a:hover {
+  color: var(--green-accent);
+  padding-left: 6px;
+}
+.mobile-nav > a:first-child {
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+.mobile-nav > button {
+  margin-top: 20px;
+  width: 100%;
+  background: var(--on-brand);
+  color: var(--brand-dark);
+  border: none;
+  border-radius: var(--radius);
+  padding: 15px 20px;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  transition: background 150ms ease, transform 150ms ease;
+}
+.mobile-nav > button:hover {
+  background: var(--soft);
+  transform: translateY(-1px);
+}
+main > .soft-section,
+#reviews,
+.home-final-cta {
+  margin-inline: 0;
+  border-radius: 0;
+}
+
+.clinic-hero {
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1fr);
+  min-height: clamp(380px, 43vw, 510px);
+  margin: 0 auto 0;
+  border-radius: var(--radius);
+  background: linear-gradient(140deg, var(--blue-soft), var(--soft));
+}
+.clinic-hero .hero-grid {
+  padding: clamp(26px, 4vw, 56px);
+}
+.clinic-hero .hero-copy {
+  padding: 0;
+}
+.clinic-hero .hero-copy .eyebrow {
+  margin-bottom: clamp(12px, 2vw, 20px);
+}
+.clinic-hero h1 {
+  font-size: clamp(2.8rem, 5.2vw, 5rem);
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  margin-bottom: 24px;
+}
+.clinic-hero h1 em {
+  display: block;
+  color: var(--brand);
+  white-space: normal;
+  font-weight: 400;
+}
+.clinic-hero .hero-copy > p {
+  max-width: 33ch;
+  line-height: 1.55;
+  margin-bottom: 26px;
+}
+.clinic-hero .hero-actions {
+  gap: 10px;
+}
+.clinic-hero-background {
+  object-position: 52% center;
+}
+.hero-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 20px;
+  color: var(--text);
+  font-size: 0.86rem;
+}
+.hero-rating svg {
+  color: var(--star);
+}
+.hero-rating strong {
+  color: var(--ink);
+}
+.clinic-quick-info {
+  margin-bottom: clamp(18px, 3vw, 40px);
+}
+.clinic-quick-info a {
+  padding: 18px 0;
+}
+.clinic-quick-info small {
+  font-size: 0.84rem;
+}
+.clinic-welcome {
+  margin: 0;
+  border-radius: 0;
+  background: var(--bg);
+}
+.clinic-welcome .hero-grid {
+  padding-block: clamp(20px, 3vw, 38px);
+  gap: clamp(28px, 7vw, 108px);
+}
+.clinic-welcome-photo {
+  border-radius: var(--radius);
+  aspect-ratio: 5 / 4;
+}
+.clinic-welcome .hero-copy > p {
+  font-size: 1rem;
+  max-width: 50ch;
+}
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px 32px;
+  margin-bottom: 28px;
+}
+.section-heading-row p {
+  margin-bottom: 0;
+}
+.home-services {
+  border-top: 1px solid var(--border);
+}
+.home-care {
+  background: var(--soft);
+}
+.home-care-grid,
+.home-team {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 92px);
+  align-items: center;
+}
+.home-care-photo {
+  position: relative;
+  min-height: 260px;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.home-care-photo img {
+  object-fit: cover;
+}
+.home-visit-steps {
+  display: block;
+  padding-left: 24px;
+  margin-top: 24px;
+}
+.home-visit-steps li {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  border-radius: 0;
+  padding: 14px 0 14px 8px;
+}
+.home-visit-steps li:first-child {
+  border-top: 1px solid var(--border);
+}
+.home-team-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+.home-team-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
+  font: 500 clamp(1.12rem, 2vw, 1.45rem) var(--font-display);
+}
+.home-team-list a:hover {
+  color: var(--brand);
+  background: var(--soft);
+}
+.home-team-list svg {
+  flex: none;
+}
+.home-review-grid {
+  gap: 12px;
+}
+.home-review {
+  border-radius: var(--radius);
+}
+.home-visit {
+  align-items: stretch;
+}
+.home-visit .clinic-visit {
+  align-self: center;
+}
+.home-clinic-map {
+  border-radius: var(--radius);
+  height: 100%;
+}
+.home-dental-tips {
+  border-top: 1px solid var(--border);
+}
+.home-dental-tip-grid li {
+  padding: 20px;
+  border-radius: var(--radius);
+}
+
+.page-hero {
+  padding-block: clamp(50px, 8vw, 105px);
+  background: var(--hero);
+  border-bottom: 1px solid var(--border);
+}
+.page-hero h1 {
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.page-hero p {
+  font-size: clamp(1rem, 1.65vw, 1.2rem);
+  max-width: 55ch;
+}
+.breadcrumb {
+  min-height: 36px;
+  margin-bottom: 16px;
+}
+.cta,
+.home-final-cta {
+  background: linear-gradient(115deg, var(--blue-dark), var(--brand));
+  color: var(--on-brand);
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(30px, 6vw, 82px);
+  text-align: left;
+  border-radius: var(--radius);
+}
+.cta :is(p, .eyebrow),
+.home-final-cta :is(p, .eyebrow) {
+  color: var(--soft);
+}
+.cta p {
+  margin-bottom: 0;
+}
+.cta .button,
+.home-final-cta .button {
+  background: var(--card);
+  color: var(--brand-dark);
+  border-color: var(--card);
+}
+.home-final-cta .clinic-booking .button {
+  background: transparent;
+  color: var(--on-brand);
+  border-color: var(--tint);
+}
+.home-final-cta .clinic-booking .button:hover {
+  background: var(--soft);
+  color: var(--brand-dark);
+}
+footer {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+footer .brand,
+footer .text-link {
+  color: var(--on-brand);
+}
+.footer-grid {
+  padding-block: clamp(36px, 6vw, 76px);
+}
+.footer-grid h2 {
+  font: 650 1rem var(--font-body);
+  letter-spacing: 0;
+  margin-bottom: 14px;
+  color: var(--on-brand);
+}
+.footer-grid p,
+.footer-grid > div > a:not(.brand),
+.footer-bottom {
+  color: var(--soft);
+}
+.footer-grid > div > a:not(.brand),
+.footer-bottom a {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+footer :focus-visible,
+.cta :focus-visible,
+.home-final-cta :focus-visible {
+  outline-color: var(--green-accent);
+}
+
+.booking-drawer {
+  width: 100%;
+  max-width: none;
+  max-height: 98dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 18px 18px 0 0;
+  background: var(--card);
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.booking-drawer-panel {
+  padding: clamp(16px, 4vw, 30px);
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+.booking-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+.booking-drawer-header h2 {
+  font-size: clamp(1.65rem, 4vw, 2.4rem);
+}
+.booking-drawer-header .icon-button {
+  flex: 0 0 44px;
+  width: 44px;
+}
+.booking-intro {
+  margin: 8px 0 20px;
+}
+.booking-native-form,
+.booking-native-form fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.booking-preferences {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.booking-native-form .text-link {
+  justify-self: start;
+}
+.booking-native-form p {
+  margin: 0;
+}
+.booking-error {
+  color: var(--error);
+}
+.booking-success {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding-block: 16px;
+}
+.booking-loading {
+  position: fixed;
+  z-index: 80;
+  inset: auto var(--gutter) 92px auto;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: var(--brand-dark);
+  color: var(--on-brand);
+}
+
+@media (min-width: 761px) {
+  .home-care-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  }
+  .home-team {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+  }
+  .booking-drawer {
+    height: 100dvh;
+    max-height: none;
+    width: min(100%, 490px);
+    border-radius: 18px 0 0 18px;
+  }
+}
+@media (761px <= width <= 1050px) {
+  .desktop-book {
+    display: inline-flex;
+  }
+}
+@media (max-width: 930px) {
+  .desktop-nav {
+    gap: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .clinic-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto clamp(138px, 39vw, 210px);
+    min-height: 0;
+  }
+  .clinic-hero .hero-grid {
+    padding: 20px;
+  }
+  .clinic-hero h1 {
+    font-size: clamp(2.65rem, 11vw, 4.8rem);
+  }
+  .clinic-hero .hero-copy .eyebrow {
+    margin-bottom: 14px;
+  }
+  .clinic-hero .hero-copy > p {
+    margin-bottom: 18px;
+  }
+  .hero-rating {
+    margin-top: 10px;
+  }
+  .clinic-quick-info {
+    margin-bottom: 0;
+  }
+  .clinic-quick-info a {
+    padding: 10px 0;
+  }
+  .clinic-quick-info a + a {
+    border-top: 1px solid var(--border);
+  }
+  .home-care-photo {
+    min-height: 0;
+    aspect-ratio: 5 / 4;
+  }
+  .footer-bottom a {
+    min-height: 44px;
+  }
+}
+@media (max-width: 380px) {
+  .booking-preferences {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero[data-enter] > .container {
+    animation: clinic-hero-enter 460ms ease-out both;
+  }
+  .section-arrived {
+    animation: section-arrive 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes section-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+
+  /* Headings animate slightly after the section wrapper */
+  .section-arrived h2,
+  .section-arrived .section-heading-row h2 {
+    animation: section-child-arrive 600ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  }
+
+  /* Cards and list items stagger in */
+  .section-arrived .home-service-link,
+  .section-arrived .treatment-card,
+  .section-arrived .home-review,
+  .section-arrived .home-team-list a,
+  .section-arrived .home-visit-steps li {
+    animation: section-child-arrive 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .section-arrived .home-service-link:nth-child(2),
+  .section-arrived .treatment-card:nth-child(2),
+  .section-arrived .home-review:nth-child(2) { animation-delay: 60ms; }
+  .section-arrived .home-service-link:nth-child(3),
+  .section-arrived .treatment-card:nth-child(3),
+  .section-arrived .home-review:nth-child(3) { animation-delay: 110ms; }
+  .section-arrived .home-service-link:nth-child(4),
+  .section-arrived .treatment-card:nth-child(4),
+  .section-arrived .home-review:nth-child(4) { animation-delay: 150ms; }
+  .section-arrived .home-service-link:nth-child(5),
+  .section-arrived .home-review:nth-child(5)  { animation-delay: 185ms; }
+  .section-arrived .home-service-link:nth-child(6),
+  .section-arrived .home-review:nth-child(6)  { animation-delay: 215ms; }
+
+  .section-arrived .home-visit-steps li:nth-child(2) { animation-delay: 70ms; }
+  .section-arrived .home-visit-steps li:nth-child(3) { animation-delay: 130ms; }
+
+  @keyframes section-child-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  }
+}
+
+[data-reveal] {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 640px;
+}
+
+.clinic-home .section {
+  padding-block: clamp(20px, 3vw, 38px);
+}
+
+.clinic-home .home-services {
+  margin-top: clamp(16px, 2vw, 28px);
+  padding-top: clamp(20px, 3vw, 38px);
+}
+
+.home-service-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.home-service-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 0 8px;
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  line-height: 1.25;
+}
+
+.home-service-link:hover {
+  background: var(--blue-soft);
+}
+
+.home-service-photo {
+  position: relative;
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  background: var(--blue-soft);
+}
+
+.home-service-photo img {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.home-service-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 40%,
+    rgb(10 33 46 / 55%) 100%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.home-service-copy {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0 14px 12px;
+  overflow-wrap: anywhere;
+}
+
+.home-service-link svg {
+  margin: 13px 10px 0 0;
+  color: var(--blue);
+}
+
+.home-service-category,
+.home-service-status {
+  color: var(--text);
+  font-size: 0.75rem;
+}
+
+.home-service-status {
+  color: var(--brand);
+  font-weight: 650;
+}
+
+.clinic-home .clinic-quick-info {
+  margin-bottom: 0;
+  background: var(--blue-soft);
+}
+
+.clinic-home .button.secondary:not(:where(.home-final-cta .button)) {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.clinic-home .button.secondary:not(:where(.home-final-cta .button)):hover {
+  background: var(--blue-soft);
+}
+
+@media (360px <= width <= 560px) {
+  .home-service-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-service-photo {
+    aspect-ratio: 3 / 2;
+  }
+
+  .home-service-copy strong {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .home-service-photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.clinic-home > :is(section:not(.clinic-hero), #faq, .clinic-quick-info),
+.related-treatments {
+  width: min(1280px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  margin-bottom: clamp(10px, 1.5vw, 20px);
+  padding-inline: clamp(12px, 3vw, 40px);
+}
+
+.clinic-home > :is(.home-services, .clinic-results, .home-final-cta),
+.related-treatments {
+  border-radius: calc(var(--radius) + 6px);
+}
+
+.clinic-home
+  > :is(section:not(.clinic-hero), #faq, .clinic-quick-info)
+  > .container {
+  width: 100%;
+}
+
+.clinic-home > :is(.home-services, .clinic-welcome, .home-dental-tips, #faq),
+.related-treatments {
+  background: var(--blue-soft);
+}
+
+.clinic-home > :is(.home-team, .home-visit) {
+  background: var(--soft);
+}
+
+.clinic-home .clinic-quick-info {
+  margin-bottom: clamp(10px, 1.5vw, 20px);
+}
+
+.related-treatments .home-service-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+
+.home-service-link:focus-visible {
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .home-service-photo img {
+    transition: transform 240ms ease;
+  }
+
+  .home-service-link:hover img {
+    transform: scale(1.025);
+  }
+}
+
+.clinic-home .section-heading-row {
+  margin-bottom: 16px;
+}
+
+.clinic-home .clinic-welcome-photo,
+.clinic-home .home-care-photo {
+  aspect-ratio: 16 / 10;
+}
+
+.clinic-home .home-clinic-map {
+  min-height: clamp(215px, 24vw, 310px);
+}
+
+.clinic-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.clinic-breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.clinic-breadcrumb a {
+  color: var(--blue);
+  font-weight: 650;
+}
+
+.clinic-breadcrumb a:hover {
+  color: var(--brand-dark);
+}
+
+.clinic-breadcrumb [aria-current] {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.page-hero-category {
+  margin-bottom: 0;
+}
+
+.page-hero-compact {
+  padding-block: clamp(20px, 3vw, 38px);
+}
+
+.page-hero-compact h1 {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  margin: 6px 0 10px;
+}
+
+.home-care-photo,
+.clinic-welcome-photo,
+.clinic-results-photo {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  align-self: center;
+  margin: 0;
+  overflow: hidden;
+}
+
+.home-care-grid > *,
+.clinic-welcome .hero-grid > *,
+.clinic-results > *,
+.treatment-card {
+  min-width: 0;
+}
+
+.listing-image {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin: 0 0 16px;
+  border-radius: 6px;
+}
+
+.clinic-results,
+.clinic-quote {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 4vw, 48px);
+  align-items: center;
+}
+
+.clinic-results {
+  background: var(--blue-soft);
+}
+
+.clinic-results-photo {
+  aspect-ratio: 16 / 8;
+  border-radius: var(--radius);
+}
+
+.clinic-quote {
+  background: var(--soft);
+  border-inline-start: 3px solid var(--brand);
+}
+
+.clinic-quote figure {
+  margin: 0;
+}
+
+.clinic-quote blockquote {
+  margin: 0 0 8px;
+  color: var(--brand-dark);
+  font: 400 clamp(1.2rem, 2.1vw, 1.8rem) / 1.4 var(--font-display);
+}
+
+.contact-visit .home-clinic-map {
+  height: 100%;
+}
+
+.explorer-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 660px;
+  margin-bottom: 28px;
+}
+
+.explorer-controls input {
+  margin-top: 0;
+}
+
+.explorer-controls .MuiFormControl-root {
+  width: 100%;
+}
+
+.explorer-controls .MuiInputBase-root {
+  height: 56px;
+  background: var(--card);
+}
+
+.clinic-pagination {
+  margin-top: 24px;
+}
+
+.clinic-pagination ul {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.form-grid > .full {
+  grid-column: 1 / -1;
+}
+
+.clinic-consent-field {
+  margin-block: 4px;
+}
+
+.booking-preferences > * {
+  min-width: 0;
+}
+
+.moving-rail-toggle {
+  margin-bottom: 6px;
+}
+
+.moving-rail-viewport {
+  overflow: hidden;
+  padding: 4px;
+}
+
+.moving-rail-track {
+  display: flex;
+  width: max-content;
+  animation: clinic-rail-slide 56s linear infinite;
+}
+
+.moving-rail-track[data-reverse] {
+  animation-direction: reverse;
+}
+
+.moving-rail-group {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding-inline-end: 10px;
+}
+
+.moving-rail-group > * {
+  width: clamp(225px, 27vw, 310px);
+  flex: none;
+}
+
+.moving-rail-desktop .moving-rail-group > * {
+  width: clamp(220px, 22vw, 285px);
+}
+
+.moving-rail-desktop .home-service-photo {
+  aspect-ratio: 16 / 10;
+}
+
+.moving-rail[data-paused="true"] .moving-rail-viewport,
+.moving-rail-viewport:focus-within {
+  overflow-x: auto;
+}
+
+.moving-rail[data-paused="true"] .moving-rail-track,
+.moving-rail-viewport:focus-within .moving-rail-track {
+  animation: none;
+}
+
+.moving-rail[data-paused="true"] [data-rail-copy],
+.moving-rail-viewport:focus-within [data-rail-copy] {
+  display: none;
+}
+
+@keyframes clinic-rail-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (hover: hover) {
+  .moving-rail-viewport:hover .moving-rail-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (min-width: 761px) {
+  .clinic-results,
+  .clinic-quote {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .explorer-controls {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 100%;
+  }
+
+  .moving-rail-desktop .moving-rail-toggle,
+  .moving-rail-desktop [data-rail-copy] {
+    display: none;
+  }
+
+  .moving-rail-desktop .moving-rail-track {
+    display: block;
+    width: auto;
+    animation: none;
+  }
+
+  .moving-rail-desktop .moving-rail-group:not([data-rail-copy]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline-end: 0;
+  }
+
+  .moving-rail-desktop .moving-rail-group > * {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving-rail-toggle,
+  .moving-rail [data-rail-copy] {
+    display: none;
+  }
+
+  .moving-rail-viewport {
+    overflow-x: auto;
+  }
+}
+
+.hero-quote-stack {
+  display: grid;
+  align-items: center;
+}
+
+.hero-quote {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--ink);
+  font: 400 clamp(2.1rem, 4.2vw, 4.45rem) / 1.04 var(--font-display);
+  letter-spacing: -0.045em;
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    opacity 440ms ease,
+    filter 440ms ease;
+}
+
+.hero-quote[aria-hidden="true"] {
+  opacity: 0;
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.hero-quote-toggle {
+  font-size: 0.82rem;
+}
+
+@media (min-width: 761px) {
+  .clinic-hero .clinic-hero-media {
+    margin-inline-start: calc(-1 * clamp(18px, 4vw, 66px));
+    mask-image: linear-gradient(to right, transparent, #000 32%);
+  }
+}
+
+@media (max-width: 760px) {
+  .clinic-hero {
+    grid-template-rows: minmax(0, 1fr);
+    min-height: clamp(700px, 175vw, 860px);
+    background: var(--blue-dark);
+    margin-inline: 0;
+    border-radius: 0;
+    width: 100%;
+  }
+
+  .clinic-hero .clinic-hero-media {
+    position: absolute;
+    inset: 0;
+    grid-area: auto;
+  }
+
+  .clinic-hero .clinic-hero-background {
+    object-position: 52% 32%;
+  }
+
+  .clinic-hero .clinic-hero-media::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+      180deg,
+      transparent 12%,
+      rgb(10 33 46 / 46%) 36%,
+      rgb(10 33 46 / 94%) 65%,
+      #0a212e 100%
+    );
+  }
+
+  .clinic-hero .hero-grid {
+    grid-area: 1 / 1;
+    align-self: end;
+    padding: clamp(170px, 43vw, 230px) 20px 22px;
+  }
+
+  .clinic-hero :is(.hero-quote, .hero-copy > p, .hero-rating strong) {
+    color: var(--on-brand);
+  }
+
+  .clinic-hero :is(.hero-copy .eyebrow, .hero-quote-toggle, .hero-rating) {
+    color: #d8f2e9;
+  }
+
+  .clinic-hero .hero-rating svg {
+    color: #ffd382;
+  }
+
+  .clinic-home .clinic-hero .button.secondary {
+    color: var(--on-brand);
+    border-color: #d8f2e9;
+  }
+
+  .clinic-home .clinic-hero .button.secondary:hover {
+    background: rgb(255 255 255 / 12%);
+  }
+
+  .clinic-hero :focus-visible {
+    outline-color: #d8f2e9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-quote {
+    transition: none;
+  }
+}
+
+.MuiDateCalendar-root {
+  width: min(320px, calc(100vw - 16px));
+}
+
+:where(.MuiInputBase-root, .MuiPickersInputBase-root)
+  :focus-visible:not(button) {
+  outline: none;
+}
+
+/* Uniform input height for all booking form fields */
+.booking-native-form .MuiInputBase-root:not(.MuiInputBase-multiline),
+.booking-native-form .MuiPickersInputBase-root {
+  height: 56px;
+}
+.booking-native-form .MuiInputBase-root:not(.MuiInputBase-multiline) input,
+.booking-native-form .MuiPickersInputBase-root input {
+  height: 56px;
+  box-sizing: border-box;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.booking-native-form .MuiInputBase-root.MuiInputBase-sizeSmall:not(.MuiInputBase-multiline) {
+  height: 56px;
+}
+.booking-native-form .MuiFormControl-root {
+  width: 100%;
+}
+
+.booking-drawer-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
+  padding-block: 6px;
+}
+
+.hero-photos .clinic-hero-background {
+  object-position: var(--slide-position);
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    opacity 760ms ease,
+    filter 760ms ease;
+}
+
+.hero-photos .clinic-hero-background[aria-hidden="true"] {
+  opacity: 0;
+  filter: blur(9px);
+}
+
+.hero-photo-toggle {
+  display: none;
+}
+
+.clinic-quote-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  aspect-ratio: 16 / 9;
+}
+
+.tooth-comparison {
+  margin: 0;
+  min-width: 0;
+}
+
+.tooth-comparison-frame {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 75 / 51;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--blue-soft);
+}
+
+.tooth-comparison-before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--comparison-position)) 0 0);
+  background: radial-gradient(
+    ellipse 15% 24% at 60% 48%,
+    rgb(201 141 47 / 70%),
+    transparent 100%
+  );
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.tooth-comparison-label {
+  position: absolute;
+  top: 10px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--blue-dark);
+  color: var(--on-brand);
+  font-size: 0.72rem;
+}
+
+.tooth-comparison-label.before {
+  left: 10px;
+}
+
+.tooth-comparison-label.after {
+  right: 10px;
+}
+
+.tooth-comparison-divider {
+  position: absolute;
+  inset: 0 auto 0 clamp(1px, var(--comparison-position), calc(100% - 1px));
+  width: 2px;
+  transform: translateX(-50%);
+  background: white;
+  pointer-events: none;
+}
+
+.tooth-comparison-divider > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--blue-dark);
+  background: white;
+}
+
+.tooth-comparison-frame input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.tooth-comparison-frame:has(input:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+}
+
+.tooth-comparison figcaption {
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-toggle {
+    display: none;
+  }
+
+  .hero-photos .clinic-hero-background {
+    transition: none;
+  }
+}
+
+.MuiDialog-paper:has(.MuiDateCalendar-root) {
+  margin: 8px;
+  max-width: calc(100vw - 16px);
 }

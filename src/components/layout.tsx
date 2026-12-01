@@ -2,17 +2,57 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
-import { Menu, X, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import { BookingTrigger } from "@/components/booking";
 import { Tooth } from "./ui/tooth";
 import { site } from "@/data/site";
 const links = [
-  ["Home", "/"],
+  ["About", "/about"],
   ["Treatments", "/#treatments"],
-  ["Reviews", "/#reviews"],
-  ["Visit & contact", "/#visit"],
-  ["FAQs", "/#faq"],
+  ["Dental team", "/dentists"],
+  ["Visit", "/#visit"],
+  ["Contact", "/contact"],
 ];
+function NavigationLink({
+  href,
+  label,
+  path,
+  onClick,
+}: {
+  href: string;
+  label: string;
+  path: string;
+  onClick?: () => void;
+}) {
+  if (href.startsWith("/#")) {
+    return (
+      <a href={path === "/" ? href.slice(1) : href} onClick={onClick}>
+        {label}
+      </a>
+    );
+  }
+  return (
+    <Link
+      aria-current={path === href ? "page" : undefined}
+      className={path === href ? "active" : undefined}
+      href={href}
+      onClick={onClick}
+    >
+      {label}
+    </Link>
+  );
+}
+
+function HamburgerIcon({ open }: { open: boolean }) {
+  return (
+    <span className="hamburger-icon" aria-hidden="true">
+      <span className={`hamburger-bar top${open ? " open" : ""}`} />
+      <span className={`hamburger-bar mid${open ? " open" : ""}`} />
+      <span className={`hamburger-bar bot${open ? " open" : ""}`} />
+    </span>
+  );
+}
+
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -24,11 +64,10 @@ export function Header() {
       </a>
       <div className="announcement">
         <div className="container">
-          <span>
-            <span className="status-dot" /> Thoughtful dentistry. Personal care.
-          </span>
+          <span>Anupparpalayam Pudur, Tiruppur</span>
           <span className="announcement-right">
-            <Clock size={13} /> {site.hours} <span className="sep">|</span>
+            <Clock size={13} aria-hidden="true" /> {site.hours}{" "}
+            <span className="sep">|</span>
             <Link href="/contact">Urgent dental concern? Contact us</Link>
           </span>
         </div>
@@ -42,7 +81,7 @@ export function Header() {
         }}
       >
         <div className="nav container">
-          <Link href="/" aria-label="RM Dental Care home" className="brand">
+          <Link href="/" className="brand">
             <span className="brand-icon">
               <Tooth size={29} strokeWidth={1.6} />
             </span>
@@ -53,19 +92,13 @@ export function Header() {
           <nav aria-label="Main navigation" className="desktop-nav">
             {links.map(([label, href]) => (
               <div className="nav-item" key={href}>
-                <Link
-                  aria-current={path === href ? "page" : undefined}
-                  className={path === href ? "active" : ""}
-                  href={href}
-                >
-                  {label}
-                </Link>
+                <NavigationLink href={href} label={label} path={path} />
               </div>
             ))}
           </nav>
           <div className="nav-actions">
             <BookingTrigger className="button small desktop-book">
-              Book a visit
+              Book appointment
             </BookingTrigger>
             <button
               type="button"
@@ -76,7 +109,7 @@ export function Header() {
               aria-controls="mobile-nav"
               onClick={() => setOpen((value) => !value)}
             >
-              {open ? <X /> : <Menu />}
+              <HamburgerIcon open={open} />
             </button>
           </div>
         </div>
@@ -86,10 +119,14 @@ export function Header() {
             aria-label="Mobile navigation"
             className="mobile-nav"
           >
-            {links.map(([label, href]) => (
-              <Link key={href} href={href} onClick={() => setOpen(false)}>
-                {label}
-              </Link>
+            {links.map(([label, href], index) => (
+              <NavigationLink
+                key={href}
+                href={href}
+                label={label}
+                path={path}
+                onClick={() => setOpen(false)}
+              />
             ))}
             <BookingTrigger
               onOpen={() => {
@@ -97,7 +134,7 @@ export function Header() {
                 setOpen(false);
               }}
             >
-              Book a visit
+              Book appointment
             </BookingTrigger>
           </nav>
         )}

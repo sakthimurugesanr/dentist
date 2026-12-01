@@ -14,7 +14,9 @@ export function todayIndia() {
   }).format(new Date());
 }
 export function maxBookingDate() {
-  return new Date(Date.now() + 180 * 86400000).toISOString().slice(0, 10);
+  return new Date(Date.parse(todayIndia()) + 180 * 86400000)
+    .toISOString()
+    .slice(0, 10);
 }
 const allowed = (values: string[]) =>
   z.string().refine((v) => values.includes(v), "Choose an available option");
@@ -58,7 +60,7 @@ export const preferencesSchema = z.object({
       (v) =>
         !Number.isNaN(Date.parse(v)) &&
         v >= todayIndia() &&
-        v <= new Date(Date.now() + 180 * 86400000).toISOString().slice(0, 10),
+        v <= maxBookingDate(),
       "Choose a date within the next 180 days",
     ),
   time: allowed([

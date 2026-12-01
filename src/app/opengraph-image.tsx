@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 export const runtime = "nodejs";
-export const alt = "RM Dental Care — Your smile deserves exceptional care";
+export const alt = "RM Dental Care in Anupparpalayam Pudur, Tiruppur";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default function Image() {
@@ -13,37 +13,37 @@ export default function Image() {
         flexDirection: "column",
         justifyContent: "center",
         padding: 90,
-        background: "#d8effc",
-        color: "#193749",
+        background: "#e7f1ea",
+        color: "#142b33",
       }}
     >
       <div style={{ fontSize: 20, letterSpacing: 5, marginBottom: 60 }}>
         RM DENTAL CARE
       </div>
       <div style={{ fontSize: 72, fontFamily: "serif", maxWidth: 900 }}>
-        Your smile deserves
+        Dental care
       </div>
       <div
         style={{
           fontSize: 72,
           fontFamily: "serif",
-          color: "#185a82",
+          color: "#07584e",
           fontStyle: "italic",
         }}
       >
-        exceptional care.
+        in Tiruppur.
       </div>
       <div
         style={{
           fontSize: 20,
           marginTop: 55,
-          background: "#eaf5ff",
+          background: "#faf8f2",
           padding: "10px 18px",
           alignSelf: "flex-start",
           borderRadius: 6,
         }}
       >
-        Thoughtful dentistry. Personal care.
+        Anupparpalayam Pudur, Tiruppur
       </div>
     </div>,
     size,

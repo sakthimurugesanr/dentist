@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Tooth } from "./ui/tooth";
+import { ChevronRight } from "lucide-react";
 import { Button } from "./ui/button";
 import { faqs, pricing } from "@/data/content";
 export function SectionTitle({
@@ -26,27 +26,38 @@ export function PageHero({
   eyebrow,
   title,
   text,
+  parent,
+  compact = false,
 }: {
   eyebrow: string;
   title: string;
   text?: string;
+  parent?: { label: string; href: string };
+  compact?: boolean;
 }) {
+  const ancestors = [{ label: "Home", href: "/" }, ...(parent ? [parent] : [])];
+
   return (
-    <section className="page-hero">
+    <section
+      className={compact ? "page-hero page-hero-compact" : "page-hero"}
+      data-enter
+    >
       <div className="container">
-        <div className="breadcrumb">
-          <Link href="/">Home</Link>
-          <span>/</span>
-          {eyebrow}
-        </div>
-        <span className="eyebrow">
-          <span />
-          {eyebrow}
-        </span>
+        <nav aria-label="Breadcrumb" className="clinic-breadcrumb">
+          <ol>
+            {ancestors.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href}>{label}</Link>
+                <ChevronRight size={13} aria-hidden="true" />
+              </li>
+            ))}
+            <li aria-current="page">{title}</li>
+          </ol>
+        </nav>
+        <span className="eyebrow page-hero-category">{eyebrow}</span>
         <h1>{title}</h1>
         {text && <p>{text}</p>}
       </div>
-      <Tooth className="hero-watermark" strokeWidth={0.6} />
     </section>
   );
 }
@@ -54,21 +65,10 @@ export function FAQ() {
   return (
     <section className="section container faq-layout">
       <div>
-        <span className="eyebrow">
-          <span />A little clarity
-        </span>
-        <h2>
-          Your questions,
-          <br />
-          thoughtfully answered.
-        </h2>
-        <p>
-          Good care starts with feeling informed.
-          <br />
-          Here are a few things you might be wondering.
-        </p>
-        <Link href="/#booking" className="text-link">
-          Have another question?
+        <span className="eyebrow">Before you visit</span>
+        <h2>Frequently asked questions</h2>
+        <Link href="/contact" className="text-link">
+          Ask the clinic another question
         </Link>
       </div>
       <div className="faq-list">
@@ -89,21 +89,14 @@ export function CTA() {
   return (
     <section className="container cta-wrap">
       <div className="cta">
-        <span className="eyebrow">YOUR NEXT CHAPTER STARTS WITH A SMILE</span>
-        <h2>
-          Ready for a healthier,
-          <br />
-          <em>more confident smile?</em>
-        </h2>
-        <p>
-          Let’s take the first step together. Our team is here to help you
-          <br className="desktop-only" /> explore your oral healthcare options.
-        </p>
-        <Button>Request an appointment</Button>
-        <span className="cta-note">
-          A request is the first step. The clinic will confirm your visit.
-        </span>
-        <Tooth className="cta-tooth" strokeWidth={0.7} />
+        <div>
+          <span className="eyebrow">Appointments</span>
+          <h2>Book your next dental visit</h2>
+          <p>
+            Share your preferences and the clinic will contact you to confirm.
+          </p>
+        </div>
+        <Button>Book appointment</Button>
       </div>
     </section>
   );

@@ -9,8 +9,8 @@ export default function Page() {
   return (
     <>
       <PageHero
-        eyebrow="A closer look"
-        title="A space for better care."
+        eyebrow="Clinic gallery"
+        title="The clinic and treatment room"
         text="See the treatment room and look for our sign when you visit Anupparpalayam Pudur."
       />
       <section className="section container">

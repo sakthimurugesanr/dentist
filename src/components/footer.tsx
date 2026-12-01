@@ -16,16 +16,17 @@ export function Footer() {
             </span>
           </Link>
           <p>
-            A thoughtful approach to dentistry.
-            <br />A little more reason to smile.
+            Dental check-ups, restorative care, and orthodontics in Tiruppur.
           </p>
           <p>Anupparpalayam Pudur, Tiruppur</p>
         </div>
         <div>
-          <h4>Explore</h4>
+          <h2>Explore</h2>
           {[
-            ["Our story", "/about"],
-            ["Smile journal", "/blog"],
+            ["About the clinic", "/about"],
+            ["Dental team", "/dentists"],
+            ["Clinic gallery", "/gallery"],
+            ["Dental journal", "/blog"],
             ["Clinic locations", "/locations"],
           ].map(([l, h]) => (
             <Link key={h} href={h}>
@@ -34,7 +35,7 @@ export function Footer() {
           ))}
         </div>
         <div>
-          <h4>Care for your smile</h4>
+          <h2>Treatments</h2>
           {treatments.slice(2, 6).map((t) => (
             <Link key={t.slug} href={`/treatments/${t.slug}`}>
               {t.title}
@@ -42,7 +43,7 @@ export function Footer() {
           ))}
         </div>
         <div>
-          <h4>Let’s connect</h4>
+          <h2>Contact the clinic</h2>
           <a href={`tel:${site.phone}`}>
             <Phone size={14} /> {site.phoneDisplay}
           </a>
@@ -50,7 +51,7 @@ export function Footer() {
           <p>{site.hours}</p>
           {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
           <BookingTrigger className="text-link">
-            Request an appointment
+            Book appointment
           </BookingTrigger>
         </div>
       </div>

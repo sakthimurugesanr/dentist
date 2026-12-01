@@ -1,10 +1,26 @@
 import type { Metadata } from "next";
+import { ClinicImage } from "@/components/clinic-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { treatments, faqs } from "@/data/content";
+import { treatments, treatmentCatalogue, faqs } from "@/data/content";
+import { TreatmentCard } from "@/components/treatment-card";
 import { treatmentGuides } from "@/data/treatment-guides";
+import { getTreatmentImage } from "@/data/treatment-images";
 import { PageHero, CTA } from "@/components/common";
 import { Button } from "@/components/ui/button";
+const relatedSlugs: Record<string, string[]> = {
+  "teeth-cleaning": ["dental-fillings", "pediatric-dentistry"],
+  "dental-fillings": ["root-canal", "crowns-bridges"],
+  "root-canal": ["crowns-bridges", "dental-fillings"],
+  "tooth-extraction": ["dentures", "dental-implants"],
+  orthodontics: ["teeth-cleaning"],
+  "clear-aligners": ["teeth-cleaning"],
+  "crowns-bridges": ["dental-implants", "root-canal"],
+  dentures: ["dental-implants", "tooth-extraction"],
+  "dental-implants": ["crowns-bridges", "dentures"],
+  "pediatric-dentistry": ["teeth-cleaning", "dental-fillings"],
+};
+
 export function generateStaticParams() {
   return treatments.map((t) => ({ slug: t.slug }));
 }
@@ -30,11 +46,41 @@ export default async function Page({
   const t = treatments.find((t) => t.slug === slug);
   if (!t) notFound();
   const guide = treatmentGuides[slug];
+  const image = getTreatmentImage(slug);
+  const related = [
+    ...treatments
+      .filter(
+        (option) => option.category === t.category && option.slug !== slug,
+      )
+      .map((option) => option.slug),
+    ...(relatedSlugs[slug] ?? []),
+  ];
+  const relatedTreatments = [...new Set(related)]
+    .slice(0, 3)
+    .flatMap((relatedSlug) =>
+      treatmentCatalogue.filter((option) => option.slug === relatedSlug),
+    );
   return (
     <>
-      <PageHero eyebrow={t.category} title={t.title} text={t.description} />
+      <PageHero
+        eyebrow={t.category}
+        parent={{ label: "Treatments", href: "/treatments" }}
+        compact
+        title={t.title}
+        text={t.description}
+      />
       <section className="section container detail-layout">
         <article className="prose">
+          {image && (
+            <div className="treatment-detail-image">
+              <ClinicImage
+                src={image}
+                alt=""
+                fill
+                sizes="(max-width: 900px) 100vw, 65vw"
+              />
+            </div>
+          )}
           <p className="notice">
             Patient education draft · clinical review pending. This information
             is general and cannot replace an examination or individual advice.
@@ -115,16 +161,6 @@ export default async function Page({
               <p>{a}</p>
             </details>
           ))}
-          <h2>Related care</h2>
-          <ul>
-            {treatments
-              .filter((x) => x.category === t.category && x.slug !== t.slug)
-              .map((x) => (
-                <li key={x.slug}>
-                  <Link href={`/treatments/${x.slug}`}>{x.title}</Link>
-                </li>
-              ))}
-          </ul>
           <h2>Patient education sources</h2>
           <ul>
             {(
@@ -153,6 +189,24 @@ export default async function Page({
             Appointment requests require direct clinic confirmation.
           </p>
         </aside>
+      </section>
+      <section
+        className="section container related-treatments"
+        aria-labelledby="related-treatments-title"
+      >
+        <div className="section-heading-row">
+          <h2 id="related-treatments-title">Related treatments</h2>
+          <Link className="button secondary" href="/treatments">
+            View all treatments
+          </Link>
+        </div>
+        <ul className="home-service-list">
+          {relatedTreatments.map((treatment) => (
+            <li key={treatment.slug}>
+              <TreatmentCard {...treatment} />
+            </li>
+          ))}
+        </ul>
       </section>
       <CTA />
     </>

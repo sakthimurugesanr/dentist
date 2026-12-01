@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
-import Image from "next/image";
+import { ClinicImage } from "@/components/clinic-image";
 import { clinicPhotos } from "@/data/content";
 
 const gallery = [
@@ -38,7 +38,7 @@ export function Gallery() {
       <div className="gallery-grid clinic-gallery">
         {gallery.map(({ src, alt, caption, width, height }, index) => (
           <button key={src} onClick={() => setSelected(index)}>
-            <Image
+            <ClinicImage
               src={src}
               alt={alt}
               width={width}
@@ -73,7 +73,7 @@ export function Gallery() {
             <X />
           </button>
           <div className="lightbox-image">
-            <Image
+            <ClinicImage
               fill
               sizes="90vw"
               src={gallery[selected].src}

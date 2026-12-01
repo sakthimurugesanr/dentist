@@ -1,0 +1,51 @@
+{
+ "start": "2026-12-01T07:47:33.294Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 1,
+ "status": "error",
+ "history": [
+  {
+   "at": "2026-12-01T07:51:26.690Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://127.0.0.1:3016/",
+  "root": null,
+  "kind": "service",
+  "category": "Dental care",
+  "primary": "Book appointment",
+  "rounds": 3,
+  "start": "2026-12-01T07:47:33.294Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "fp": "d628057a65c92db6",
+ "page": "http://127.0.0.1:3016/",
+ "found": {
+  "fails": [],
+  "warns": [],
+  "crashed": [
+   "the copy (the page showed no <main>, <section> or <h1> to lint)",
+   "consistency.mjs gave no report (exit 1: Error: Chrome exited early (4294930433))",
+   "check.mjs could not run (exit 2: check: Chrome did not start)"
+  ],
+  "seconds": {
+   "consistency": 1,
+   "layout": 17
+  }
+ },
+ "open": [],
+ "waived": [],
+ "warnCount": 0,
+ "note": "the copy (the page showed no <main>, <section> or <h1> to lint); consistency.mjs gave no report (exit 1: Error: Chrome exited early (4294930433)); check.mjs could not run (exit 2: check: Chrome did not start)",
+ "at": "2026-12-01T07:51:26.693Z"
+}
